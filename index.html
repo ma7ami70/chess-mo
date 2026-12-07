@@ -218,7 +218,7 @@
   function legal(s){const c=s.turn;return pseudo(s).filter(m=>{const n=apply(s,m),k=locateKing(n,c);return k>=0&&!attacked(n,k,opposite(c));});}
   function inCheck(s,c=s.turn){const k=locateKing(s,c);return k>=0&&attacked(s,k,opposite(c));}
   function insufficient(s){const pieces=s.b.filter(p=>p&&p.toLowerCase()!=='k');if(!pieces.length)return true;if(pieces.some(p=>['p','q','r'].includes(p.toLowerCase())))return false;if(pieces.length===1)return true;const bishops=s.b.map((p,i)=>p&&p.toLowerCase()==='b'?i:null).filter(x=>x!==null);return bishops.length===pieces.length&&bishops.every(i=>(((i>>3)+(i&7))&1)===((bishops[0]>>3)+(bishops[0]&7)&1));}
-  function drawReason(s){if(s.half>=100)return 'Draw by the 50-move rule.';if(insufficient(s))return 'Draw by insufficient material.';if((positionCounts.get(key(s))||0)>=3)return 'Draw by threefold repetition.';return '';}
+  function drawReason(s){if(s.half>=100)return 'Draw by the 50-move rule.';if(insufficient(s))return 'Draw by insufficient material.';return '';}
   function evaluate(s,perspective){let score=0;for(let i=0;i<64;i++){const p=s.b[i];if(!p)continue;const c=color(p),kind=p.toLowerCase(),idx=c==='w'?i:((7-(i>>3))*8+(i&7));const v=VALUES[kind]+(PST[kind]?PST[kind][idx]:0);score+=(c===perspective?v:-v);}return score;}
   function ordered(s,ms){return ms.sort((a,b)=>moveScore(s,b)-moveScore(s,a));}
   function moveScore(s,m){const victim=m.ep?100:s.b[m.to]?VALUES[s.b[m.to].toLowerCase()]:0,attacker=VALUES[s.b[m.from].toLowerCase()];return (victim?1000+victim*10-attacker:0)+(m.promo?800+VALUES[m.promo.toLowerCase()]:0)+(m.castle?45:0);}
